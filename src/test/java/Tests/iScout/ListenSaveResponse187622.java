@@ -15,9 +15,9 @@ public class ListenSaveResponse187622 extends BaseTestSuite {
     @Order(0)
     void testCase00() {
         int adoTestCase = 2193;
-        setGlobalParameter("gp_iscoutApiUrl", "https://api.novaraflex.com/v1");
+        //setGlobalParameter("gp_iscoutApiUrl", "https://api.novaraflex.com/v1");
         openADFPipeline(adfFolder, "pl_iScout_ListenSaveResponse187622");
-        setPipelineConfig(localQaFolder + "\\" + adoWorkItem, requestJSON);
+        //setPipelineConfig(localQaFolder + "\\" + adoWorkItem, requestJSON);
     }
 
     @Test

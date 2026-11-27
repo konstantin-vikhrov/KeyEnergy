@@ -2,6 +2,7 @@ package Tests;
 
 import AzurePages.DataFactoryPage;
 import AzurePages.DataFactoryStudioPage;
+import AzurePages.DevOpsTestCasePage;
 import AzurePages.HomePage;
 import com.google.common.io.Files;
 import org.junit.jupiter.api.*;
@@ -11,6 +12,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class BaseTestSuite {
