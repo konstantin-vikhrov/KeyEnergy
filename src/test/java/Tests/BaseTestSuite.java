@@ -2,7 +2,6 @@ package Tests;
 
 import AzurePages.DataFactoryPage;
 import AzurePages.DataFactoryStudioPage;
-import AzurePages.DevOpsTestCasePage;
 import AzurePages.HomePage;
 import com.google.common.io.Files;
 import org.junit.jupiter.api.*;
