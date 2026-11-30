@@ -40,13 +40,14 @@ public class DevOpsWorkItemPage extends Page {
     public void createCopyOfWorkItem(String assignTo, int targetWorkItem, String titlePrefix) throws InterruptedException {
         clickElement(moreActionsMenu);
         clickElement(copyItem);
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         clickElement(copyButton);
         WebDriverWait wait = new WebDriverWait(driver, seconds);
         wait.until(ExpectedConditions.textToBePresentInElementValue(titleFieldNew, " - Copy"));
         WebElement we = driver.findElement(titleFieldNew);
         String newTitle = we.getDomProperty("value").replace(" - Copy", "");
         we.sendKeys(Keys.chord(Keys.CONTROL, "a"), titlePrefix + newTitle);
+        Thread.sleep(2000);
         driver.findElement(assignedToFieldNew).sendKeys(Keys.chord(Keys.CONTROL, "a"), assignTo);
         Thread.sleep(2000);
         driver.findElement(assignedToFieldNew).sendKeys(Keys.TAB);
@@ -60,13 +61,13 @@ public class DevOpsWorkItemPage extends Page {
                 + addLinkButton.toString().replace("By.xpath: ", "")
                 + ")[" + i + "]"));
         clickElement(addExistingLink);
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         driver.findElement(inputLinkType).sendKeys(Keys.chord(Keys.CONTROL, "a"), "Tests");
         driver.findElement(inputTargetWorkItem).sendKeys(String.valueOf(targetWorkItem));
         Thread.sleep(2000);
         driver.findElement(inputTargetWorkItem).sendKeys(Keys.TAB);
         i = driver.findElements(addLinkButton).size();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         clickElement(By.xpath("("
                 + addLinkButton.toString().replace("By.xpath: ", "")
                 + ")[" + i + "]"));

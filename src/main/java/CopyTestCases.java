@@ -4,13 +4,13 @@ import org.openqa.selenium.edge.EdgeDriver;
 import java.util.Arrays;
 import java.util.List;
 
-public class copyTestCases {
+public class CopyTestCases {
     public static void main(String[] args) {
 
-        final int targetWorkItem = 1761;
-        final String assignTo = "Konstantin Vikhrov"; // "Julio Flores", "Alejandro Acosta"
+        final int targetWorkItem = 2263;
+        final String assignTo = "Alejandro Acosta"; // "Konstantin Vikhrov"; // "Julio Flores",
 
-        final List<Integer> testCaseNumbers = Arrays.asList(2058, 1954, 1954, 1954, 1954, 1980, 1980, 1980);
+        final List<Integer> testCaseNumbers = Arrays.asList(2193, 2196, 2197, 2249, 2195, 2219, 2252, 2253, 2254, 2255);
         // 2058 - "Process general configurations" Test Case (if used, must go first)
         // 1954 - "Process succeeds" Test Case
         // 1980 - "Process fails" Test Case
