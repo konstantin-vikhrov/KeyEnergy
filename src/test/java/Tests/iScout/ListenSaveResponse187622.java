@@ -1,5 +1,6 @@
 package Tests.iScout;
 
+import AzurePages.DataFactoryStudioPage;
 import Tests.BaseTestSuite;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -15,8 +16,9 @@ public class ListenSaveResponse187622 extends BaseTestSuite {
     @Order(0)
     void testCase00() {
         int adoTestCase = 2193;
-        //setGlobalParameter("gp_iscoutApiUrl", "https://api.novaraflex.com/v1");
-        openADFPipeline(adfFolder, "pl_iScout_ListenSaveResponse187622");
+        DataFactoryStudioPage adfPage = openADF();
+        adfPage.setGlobalParameter("gp_iscoutApiUrl", "https://api.novaraflex.com/v1");
+        //adfPage.openADFPipeline(adfFolder, "pl_iScout_ListenSaveResponse187622");
         //setPipelineConfig(localQaFolder + "\\" + adoWorkItem, requestJSON);
     }
 

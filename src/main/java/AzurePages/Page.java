@@ -27,8 +27,13 @@ public class Page {
     public void clickElement(String label) {
         By by = By.xpath("//div[@data-sa-idt='" + label + "']");
         WebDriverWait wait = new WebDriverWait(driver, seconds);
-        //wait.until(ExpectedConditions.visibilityOfElementLocated(by)).click();
-        wait.until(ExpectedConditions.elementToBeClickable(by)).click();
+        //wait.until(ExpectedConditions.elementToBeClickable(by)).click();
+        wait.ignoring(ElementClickInterceptedException.class)
+                .ignoring(StaleElementReferenceException.class)
+                .until(d -> {
+                    d.findElement(by).click();
+                    return true;
+                });
     }
 
     protected void scrollIntoView(By by) {

@@ -8,9 +8,11 @@ import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -22,7 +24,6 @@ public class BaseTestSuite {
     public final String localQaFolder = "C:\\Users\\konstantin.vikhrov\\OneDrive - Enroute\\Documents";
     final int pipelineExecutionStep = 2;
     final String storageRoot = "integrations";
-    DataFactoryStudioPage dataFactoryStudioPage;
 
     @BeforeAll
     void setUp() {
@@ -40,20 +41,23 @@ public class BaseTestSuite {
         driver.quit();
     }
 
-    protected void openADFPipeline(String pipelineFolder, String pipelineName) {
+    protected DataFactoryStudioPage openADF() {
         DataFactoryPage dataFactoryPage = homePage.clickDataFactoryLink();
-        dataFactoryStudioPage = dataFactoryPage.clickLaunchStudioButton();
-        dataFactoryStudioPage.openPipelineList();
-        dataFactoryStudioPage.clickPipelineListItem(pipelineFolder);
-        dataFactoryStudioPage.clickElement(pipelineName);
+        DataFactoryStudioPage adfPage = dataFactoryPage.clickLaunchStudioButton();
+        switchToAdfTab();
+        return adfPage;
     }
 
-    public void setGlobalParameter(String paramName, String paramValue) {
-
-    }
-
-    public void setPipelineConfig(String localFolder, String fileName) {
-
+    private void switchToAdfTab() {
+        String original = driver.getWindowHandle();
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(d -> d.getWindowHandles().size() > 1);
+        for (String handle : driver.getWindowHandles()) {
+            if (!handle.equals(original)) {
+                driver.switchTo().window(handle);
+                break;
+            }
+        }
     }
 
     protected void testPipelineExecution() {
