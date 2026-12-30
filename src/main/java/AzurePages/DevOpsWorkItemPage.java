@@ -30,6 +30,7 @@ public class DevOpsWorkItemPage extends Page {
     private final By titleFieldNew = By.xpath("(//input[@aria-label='Title field'])[2]");
     private final By assignedToFieldNew = By.xpath("(//input[@aria-label='Assigned To'])[2]");
     private final By linksTabNew = By.xpath("(//div[@aria-label='Links'])[2]");
+    private final By inputIterationNew = By.xpath("(//input[contains(@value,'Database and Integrations Modernization Project\\')])[2]");
 
     public DevOpsWorkItemPage(WebDriver driver, int workItemNumber) {
         super(driver);
@@ -37,7 +38,7 @@ public class DevOpsWorkItemPage extends Page {
         driver.get(DevOpsURL + String.valueOf(workItemNumber));
     }
 
-    public void createCopyOfWorkItem(String assignTo, int targetWorkItem, String titlePrefix) throws InterruptedException {
+    public void createCopyOfWorkItem(String assignTo, int targetWorkItem, String titlePrefix, String iteration) throws InterruptedException {
         clickElement(moreActionsMenu);
         clickElement(copyItem);
         Thread.sleep(2000);
@@ -51,6 +52,9 @@ public class DevOpsWorkItemPage extends Page {
         driver.findElement(assignedToFieldNew).sendKeys(Keys.chord(Keys.CONTROL, "a"), assignTo);
         Thread.sleep(2000);
         driver.findElement(assignedToFieldNew).sendKeys(Keys.TAB);
+        driver.findElement(inputIterationNew).sendKeys(Keys.chord(Keys.CONTROL, "a"), iteration);
+        Thread.sleep(1000);
+        driver.findElement(inputIterationNew).sendKeys(Keys.TAB);
         clickElement(linksTabNew);
         we = wait.until(ExpectedConditions.visibilityOfElementLocated(linksTabRow1));
         new Actions(driver).moveToElement(we).perform();

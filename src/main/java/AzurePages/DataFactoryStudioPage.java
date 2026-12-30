@@ -1,12 +1,13 @@
 package AzurePages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 
 public class DataFactoryStudioPage extends Page {
@@ -17,6 +18,8 @@ public class DataFactoryStudioPage extends Page {
     private final By resourceSearchBox = By.xpath("//input[@aria-label='Filter resources by name']");
     private final By globalParameterValue = By.xpath("//app-textbox//input[@aria-label='Value']");
     private final By saveGlobalParameterButton = By.xpath("//button[@aria-label='Save']");
+    private final By pipelineCodeButton = By.xpath("//button[@aria-label='Code']");
+    private final By pipelineCodeTextArea = By.xpath("//div[@data-mode-id='json']");
     String separator = "/";
 
     public DataFactoryStudioPage (WebDriver driver) { super(driver); }
@@ -30,7 +33,11 @@ public class DataFactoryStudioPage extends Page {
         clickElement(manageButton);
         clickElement(globalParametersOption);
         By by = By.xpath("//span[@title='" + paramName + "']");
-        clickElement(by);
+        try {
+            clickElement(by);
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return "Global parameter '" + paramName + "' not found";
+        };
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement we = wait.until(ExpectedConditions.visibilityOfElementLocated(globalParameterValue));
         we.sendKeys(Keys.chord(Keys.CONTROL, "a"), paramValue);
@@ -38,9 +45,25 @@ public class DataFactoryStudioPage extends Page {
         return "";
     }
 
-    public void setPipelineConfig(String localFolder, String fileName) {
-
+    public String setPipelineConfig(String localFolder, String fileName) {
+        clickElement(pipelineCodeButton);
+        try {
+            String json = Files.readString(Path.of(localFolder + "//" + fileName), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return e.getMessage();
+        }
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(pipelineCodeTextArea));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = arguments[1];" +
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                field, fileName);
+        clickElement(saveGlobalParameterButton);
+        return "";
     }
+
+
 
     public void openADFPipeline(String pipelineFolder, String pipelineName) {
         openPipelineList();

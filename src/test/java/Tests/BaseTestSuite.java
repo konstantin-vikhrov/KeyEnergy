@@ -21,7 +21,6 @@ public class BaseTestSuite {
     HomePage homePage;
     final String azureHomeURL = "https://portal.azure.com/#home";
     final String resourceFolderPath = "C:\\Users\\konstantin.vikhrov\\IdeaProjects\\KeyEnergy\\src\\test\\resources";
-    public final String localQaFolder = "C:\\Users\\konstantin.vikhrov\\OneDrive - Enroute\\Documents";
     final int pipelineExecutionStep = 2;
     final String storageRoot = "integrations";
 
